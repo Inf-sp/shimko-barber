@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{name}} - барбер, {{city}}</title>
+<meta name="claude:search" content="Сайт барбера Владислава Шимко, Санкт-Петербург. Неоновый портрет на первом экране, 3D-конфигуратор стрижки: длина от нуля до 35 см, переход, укладка, текстура, борода и цвет, семь готовых стрижек. Кадры работ, выбор услуг и времени, заявка в VK. Почти чёрный фон, молочный текст, стеклянные кнопки, фиолетовый и красный свет.">
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#090416">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090416'/%3E%3Cpath d='M7 8v16h18V8M16 8v16' fill='none' stroke='%23a48bff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@300..900,100&display=swap">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">{{logo}}</a>
+  <nav aria-label="Разделы"><a href="#try">Стрижка</a><a href="#work">Работы</a><a href="#book">Запись</a></nav>
+</header>
+
+<main id="top">
+<section class="face">
+  <div class="photo">
+    <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    {{portrait}}
+  </div>
+  <div class="wrap">
+    <h1>{{name}}</h1>
+    <p>{{tagline}}</p>
+    <div class="row"><a class="btn" href="#book">Записаться</a><a class="ghost" href="#try">Собрать стрижку</a></div>
+  </div>
+</section>
+
+<section class="try" id="try"><div class="wrap">
+  <div class="intro"><h2>Собери стрижку</h2>
+  <p>Начни с готовой или настрой свою, от нуля до 35&nbsp;см. Голову можно крутить.</p></div>
+  <div class="stage">
+    <canvas id="stage" role="img" aria-label="3D-голова с выбранной стрижкой"></canvas>
+    <p id="no3d" hidden>3D здесь не запустилось. Параметры всё равно попадут в заявку.</p>
+    <div class="tools"><fieldset><legend class="sr">Ракурс</legend><div class="seg" id="view"></div></fieldset><button class="ghost" id="dryer" type="button" aria-pressed="false">Фен</button></div>
+  </div>
+  <fieldset class="presets"><legend class="sr">Готовые стрижки</legend><div id="preset"></div></fieldset>
+  <div class="ctl">
+    <div class="range"><label for="top-cm">Верх</label><output id="top-out" for="top-cm"></output><input type="range" id="top-cm" min="0" step="1"></div>
+    <div class="range"><label for="side-cm">Виски и затылок</label><output id="side-out" for="side-cm"></output><input type="range" id="side-cm" min="0" step="1"></div>
+    <fieldset><legend>Переход</legend><div class="seg" id="fade"></div></fieldset>
+    <fieldset><legend>Укладка</legend><div class="seg" id="comb"></div></fieldset>
+    <fieldset><legend>Текстура</legend><div class="seg" id="wave"></div></fieldset>
+    <fieldset><legend>Борода</legend><div class="seg" id="beard"></div></fieldset>
+    <fieldset class="swatch"><legend>Цвет волос</legend><div id="color"></div></fieldset>
+    <div class="spec"><b>Задача для мастера</b><p id="brief" aria-live="polite"></p>
+    <div class="row"><a class="btn" href="#book" id="take">Записаться на такую</a><button class="ghost" id="share" type="button">Отправить ссылку</button></div></div>
+  </div>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <div class="shots">{{works}}</div>
+  <div>
+    <h2>{{teachTitle}}</h2>
+    <p>{{teachText}}</p>
+    <a class="ghost" href="{{vk}}" target="_blank" rel="noopener">Написать в VK</a>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div class="top"><h2>Запись</h2><button class="ghost" id="again" type="button" hidden></button></div>
+  {{note}}
+  <div class="grid">
+    <fieldset class="srv" id="srv"><legend class="sr">Услуги</legend></fieldset>
+    <form id="form" novalidate>
+      <fieldset><legend>День</legend><div class="seg" id="day"></div></fieldset>
+      <fieldset><legend>Время</legend><div class="seg" id="time"></div></fieldset>
+      <div><label for="name"><b>Имя</b></label><input class="name" id="name" autocomplete="given-name" maxlength="40"></div>
+      <div class="sum"><span id="dur"></span><output id="total"></output></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn">Собрать заявку</button>
+      <div class="done" id="done" hidden>
+        <b>Заявка готова. Отправь её в VK, мастер подтвердит время и скажет адрес.</b>
+        <p id="msg"></p>
+        <button class="btn" type="button" id="copy">Скопировать текст</button>
+        <a class="ghost" href="{{vk}}" target="_blank" rel="noopener">Открыть VK</a>
+        <button class="ghost" type="button" id="ics" hidden>Добавить в календарь</button>
+      </div>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer id="foot">
+  <div class="beams" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="cols">
+      <p>{{name}}<br><span>Барбер, {{city}}</span><br><span>Сейчас там <time id="clock"></time></span></p>
+      <nav aria-label="Разделы внизу"><a href="#top">Наверх</a><a href="#try">Стрижка</a><a href="#work">Работы</a></nav>
+      <p><a href="{{vk}}" target="_blank" rel="noopener">{{vkShort}}</a><br><span>Вопросы и обучение</span></p>
+    </div>
+    <a class="big" href="#book">Записаться</a>
+    <p class="credit">3D-голова: <a href="https://www.triplegangers.com" target="_blank" rel="noopener">скан Lee Perry-Smith, Infinite</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, модель упрощена.</p>
+  </div>
+</footer>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

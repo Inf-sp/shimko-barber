@@ -1,0 +1,5 @@
+<body style="margin:0;background:transparent"><canvas id=c style="width:480px;height:560px"></canvas><script type="module">
+import { Stage } from '/src/hair/stage.ts'; import { PRESETS } from '/src/looks.ts';
+const q=new URLSearchParams(location.search),l={...PRESETS[+q.get('p')||0].look,beard:+(q.get('b')??1),color:+(q.get('c')??1),...JSON.parse(q.get('l')||'{}')};
+const t=performance.now();const s=new Stage(c,l);s.onReady=()=>{console.log('ready',Math.round(performance.now()-t));s.turn(+(q.get('y')??35));setTimeout(()=>document.title='ok',+(q.get('w')||2500))};
+</script>
